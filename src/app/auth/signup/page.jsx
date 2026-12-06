@@ -3,21 +3,33 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
-
+import Loading from "@/components/loading";
+import { useRef } from "react";
 export default function SignupPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+const passwordRef = useRef(null)
+  const usernameRef = useRef(null)
+    const [loading, setLoading] = useState(false);
+
 
   const handleSignup = async (e) => {
     e.preventDefault();
     setError("");
     try {
+      setLoading(true)
       await api.signup({ username, password });
+       usernameRef.current.value = ""
+      passwordRef.current.value = ""
+      setLoading(false)
       router.push("/pages/dashboard");
     } catch (err) {
-        console.log(err) 
+       usernameRef.current.value = ""
+      passwordRef.current.value = ""
+      setLoading(false) 
+
       setError("Signup failed. Username might already exist.");
     }
   };
@@ -41,6 +53,7 @@ export default function SignupPage() {
               type="text"
               required
               value={username}
+              ref={usernameRef}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full border border-gray-300 rounded-md px-3 py-2 text-black"
             />
@@ -53,13 +66,14 @@ export default function SignupPage() {
               type="password"
               required
               value={password}
+              ref={passwordRef}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full border border-gray-300 rounded-md px-3 py-2 text-black"
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-indigo-600 text-white py-2 rounded-md font-medium hover:bg-indigo-700 transition"
+            className="w-full bg-indigo-600 mt-5 text-white py-2 rounded-md font-medium cursor-pointer hover:bg-indigo-700 transition"
             onClick={handleSignup}
           >
             Sign Up
@@ -71,6 +85,11 @@ export default function SignupPage() {
           </Link>
         </p>
       </div>
+        {loading && (
+              <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/50">
+                <Loading />
+              </div>
+            )}
     </div>
   );
 }

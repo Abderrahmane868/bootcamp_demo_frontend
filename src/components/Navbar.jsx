@@ -33,7 +33,7 @@ export default function Navbar() {
         </Link>
         <button
           onClick={handleLogout}
-          className="bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-md text-sm font-medium transition"
+          className="bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-md text-sm font-medium transition cursor-pointer"
         >
           Logout
         </button>

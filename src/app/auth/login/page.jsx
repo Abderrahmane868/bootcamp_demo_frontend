@@ -3,21 +3,31 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
-
+import Loading from "@/components/loading";
+import { useRef } from "react";
 export default function LoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const passwordRef = useRef(null)
+  const usernameRef = useRef(null)
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
     try {
-      const data = await api.login({ username, password });
-      
+      setLoading(true);
+      await api.login({ username, password });
+      usernameRef.current.value = ""
+      passwordRef.current.value = ""
+      setLoading(false);
       router.push("/pages/dashboard");
     } catch (err) {
+      usernameRef.current.value = ""
+      passwordRef.current.value = ""
+      setLoading(false);
       setError("Invalid credentials. Please try again.");
     }
   };
@@ -42,6 +52,7 @@ export default function LoginPage() {
               type="text"
               required
               value={username}
+              ref={usernameRef}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full border border-gray-300 rounded-md px-3 py-2 text-black"
             />
@@ -54,13 +65,14 @@ export default function LoginPage() {
               type="password"
               required
               value={password}
+              ref={passwordRef}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full border border-gray-300 rounded-md px-3 py-2 text-black"
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-indigo-600 text-white py-2 rounded-md font-medium hover:bg-indigo-700 transition"
+            className="w-full bg-indigo-600 text-white py-2 rounded-md font-medium hover:bg-indigo-700 transition cursor-pointer"
           >
             Log In
           </button>
@@ -72,6 +84,11 @@ export default function LoginPage() {
           </Link>
         </p>
       </div>
+      {loading && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/50">
+          <Loading />
+        </div>
+      )}
     </div>
   );
 }

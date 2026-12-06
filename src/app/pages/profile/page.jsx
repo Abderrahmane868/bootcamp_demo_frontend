@@ -3,27 +3,32 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { api } from "@/lib/api";
+import Loading from "@/components/loading";
 export default function ProfilePage() {
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [username, setUsername] = useState("");
 
   useEffect(() => {
-     const getUser = async () => {
-        try {
-          const user = await api.getInfo();
-          console.log(user)
-setUsername(user.username)  
-        } catch (err) {
-  console.log(err) 
-          router.push("/auth/login");
-        }
-      };
-      getUser();
-    }, []);
+    const getUser = async () => {
+      try {
+        setLoading(true) 
+        const user = await api.getInfo();
+        setUsername(user.username);
+        setLoading(false)
+      } catch (err) {
+                setLoading(false)
+
+        router.push("/auth/login");
+      }
+    };
+    getUser();
+  }, []);
 
   const handleLogout = async () => {
-   await api.logout()
-router.push("/auth/login")  };
+    await api.logout();
+    router.push("/auth/login");
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -41,6 +46,11 @@ router.push("/auth/login")  };
           Logout
         </button>
       </main>
+      {loading && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/50">
+          <Loading />
+        </div>
+      )}
     </div>
   );
 }

@@ -4,19 +4,19 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col ">
     <header className=" border-b border-gray-200 px-6 py-4">
-        <div className="flex flex-row justify-between">
+        <div className="flex flex-row justify-between items-center ">
             <div className="">
-          <span className="text-2xl font-bold ">NotesDemo</span></div>
+          <span className="text-2xl max-md:text-xl font-bold ">NotesDemo</span></div>
           <div className="flex items-center gap-4 ">
             <Link
               href="/auth/login"
-              className="text-gray-600 hover:text-indigo-600 text-xl font-medium"
+              className="text-gray-600 hover:text-indigo-600 text-xl max-md:text-[18px] font-medium"
             >
               Log In
             </Link>
             <Link
               href="/auth/signup"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-xl font-medium transition"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 max-md:text-[18px] rounded-md text-xl font-medium transition"
             >
               Sign Up
             </Link>
@@ -76,7 +76,6 @@ export default function LandingPage() {
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-gray-200 bg-white py-4 text-center text-xs text-gray-500">
         NotesDemo &mdash; Built with Next.js &amp; Tailwind CSS
       </footer>

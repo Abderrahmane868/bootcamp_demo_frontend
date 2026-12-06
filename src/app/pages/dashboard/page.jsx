@@ -13,7 +13,7 @@ export default function DashboardPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
-
+ 
   useEffect(() => {
    const getNotes = async () => {
       try {
@@ -96,7 +96,7 @@ export default function DashboardPage() {
                 setEditingNote(null);
                 setIsModalOpen(true);
               }}
-              className="flex-1 sm:flex-none bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md font-medium transition"
+              className="flex-1 sm:flex-none cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md font-medium transition"
             >
               + Add Note
             </button>
@@ -104,7 +104,7 @@ export default function DashboardPage() {
             {notes.length > 0 && (
               <button
                 onClick={handleDeleteAll}
-                className="flex-1 sm:flex-none bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-md font-medium transition"
+                className="flex-1 cursor-pointer sm:flex-none bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-md font-medium transition"
               >
                 Delete All
               </button>
@@ -146,13 +146,13 @@ export default function DashboardPage() {
                         setEditingNote(note);
                         setIsModalOpen(true);
                       }}
-                      className="text-sm text-indigo-600 hover:underline font-medium"
+                      className="cursor-pointer text-sm text-indigo-600 hover:underline font-medium"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDeleteNote(id)}
-                      className="text-sm text-red-600 hover:underline font-medium"
+                      className="text-sm text-red-600 hover:underline font-medium cursor-pointer"
                     >
                       Delete
                     </button>
