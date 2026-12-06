@@ -30,7 +30,6 @@ A web application for managing personal notes, providing a simple interface for 
 
 ### Profile
 - View user information.
-- Manage account-related information.
 
 ## 🛠️  Tech Stack
 
