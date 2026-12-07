@@ -21,16 +21,17 @@ export default function Navbar() {
 
   return (
     <nav className="bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-        <Link
-          href="/pages/dashboard"
-          onClick={() => setIsOpen(false)}
-          className="text-xl font-bold text-indigo-600"
-        >
-          NotesDemo
-        </Link>
-
-        <div className="hidden md:flex items-center gap-6">
+      <div className=" mx-auto px-6 py-4 flex justify-between items-center  w-full">
+        <div className="">
+          <Link
+            href="/pages/dashboard"
+            onClick={() => setIsOpen(false)}
+            className="text-2xl font-bold text-indigo-600"
+          >
+            NotesDemo
+          </Link>
+        </div>
+        <div className="hidden md:flex items-center gap-6  text-xl">
           <Link
             href="/pages/dashboard"
             className="text-gray-600 hover:text-indigo-600 font-medium"
@@ -45,7 +46,7 @@ export default function Navbar() {
           </Link>
           <button
             onClick={handleLogout}
-            className="bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-md text-sm font-medium transition"
+            className="bg-red-500 cursor-pointer hover:bg-red-600 text-white px-4 py-1.5 rounded-md text-sm font-medium transition"
           >
             Logout
           </button>
